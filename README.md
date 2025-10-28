@@ -1,0 +1,2 @@
+# Gimnasio-mental-RM-FULL
+RESOLUCION DE PROBLEMAS DE RM
