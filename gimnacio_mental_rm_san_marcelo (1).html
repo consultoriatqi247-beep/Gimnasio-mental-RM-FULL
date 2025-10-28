@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gimnasio Mental RM - San Marcelo</title>
+  <style>
+    :root{
+      --primary:#0a4d8c;
+      --accent:#f39c12;
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --rounded:14px;
+      --maxw:980px;
+      --gap:18px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; background:var(--bg); color:#122;}
+    .container{max-width:var(--maxw); margin:28px auto; padding:18px;}
+    header{background:linear-gradient(90deg,var(--primary),#0e73b6); color:white; padding:22px; border-radius:var(--rounded); box-shadow:0 6px 18px rgba(10,77,140,0.12); text-align:center}
+    header img{width:140px; display:block; margin:0 auto 10px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.2)}
+    header h1{margin:0;font-size:1.6rem}
+    header p{margin:6px 0 0; opacity:0.95}
+    nav{display:flex; justify-content:center; gap:12px; margin-top:12px; flex-wrap:wrap}
+    nav a{color:white; text-decoration:none; background:rgba(255,255,255,0.08); padding:8px 12px; border-radius:10px; font-weight:600}
+
+    main{margin-top:20px}
+    .grid{display:grid; grid-template-columns:1fr 320px; gap:var(--gap)}
+    @media (max-width:900px){.grid{grid-template-columns:1fr} .aside{order:-1}}
+
+    .card{background:var(--card); padding:16px; border-radius:12px; box-shadow:0 6px 18px rgba(16,24,40,0.06)}
+    h2{color:var(--primary); margin-top:0}
+
+    .topics ul{padding-left:1.1rem}
+    .exercise{border-left:4px solid var(--accent); padding:12px; margin-bottom:12px;}
+    .exercise h3{margin:0 0 6px}
+    .btn{display:inline-block; background:var(--primary); color:white; padding:8px 12px; border-radius:10px; text-decoration:none; font-weight:600}
+    .btn-outline{background:transparent; color:var(--primary); border:2px solid var(--primary)}
+    .solution{display:none; margin-top:8px; padding:10px; background:#f7fbff; border-radius:8px}
+
+    .video-wrap{position:relative; padding-top:56.25%; overflow:hidden; border-radius:10px}
+    .video-wrap iframe{position:absolute; left:0; top:0; width:100%; height:100%; border:0}
+
+    .quiz .q{margin-bottom:12px}
+    .quiz input[type=radio]{margin-right:8px}
+    .result{padding:10px; border-radius:8px; margin-top:10px}
+
+    footer{margin-top:22px; text-align:center; color:#445; font-size:0.9rem}
+
+    .float-actions{position:fixed; right:18px; bottom:18px; display:flex; gap:10px; flex-direction:column}
+    .float-actions a{background:var(--accent); color:white; padding:10px 12px; border-radius:999px; text-decoration:none; box-shadow:0 6px 16px rgba(243,156,18,0.18); font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="logo.png" alt="Gimnasio Mental RM - San Marcelo">
+      <h1>Gimnasio Mental RM - San Marcelo</h1>
+      <p>Entrena tu mente y fortalece tu razonamiento matemático.</p>
+      <nav aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#temas">Temas y recursos</a>
+        <a href="#ejercicios">Ejercicios y retos</a>
+        <a href="#videos">Videos explicativos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="inicio" class="card" style="margin-top:18px">
+        <h2>Bienvenida</h2>
+        <p>Bienvenidos al <strong>Gimnasio Mental RM - San Marcelo</strong>. Aquí encontrarás materiales para desarrollar el pensamiento lógico, la creatividad y la resolución de problemas matemáticos. ¡Entrena tu mente y disfruta aprendiendo!</p>
+      </section>
+
+      <div class="grid" style="margin-top:18px">
+        <div>
+          <section id="temas" class="card topics">
+            <h2>Temas y recursos</h2>
+            <ul>
+              <li><strong>Patrones y secuencias:</strong> identificar regla, completar series numéricas.</li>
+              <li><strong>Razonamiento lógico:</strong> silogismos, condiciones, deducción.</li>
+              <li><strong>Resolución de problemas:</strong> lectura comprensiva y modelado matemático.</li>
+              <li><strong>Problemas combinados:</strong> combinar operaciones y lógica.</li>
+            </ul>
+          </section>
+
+          <section id="ejercicios" class="card" style="margin-top:12px">
+            <h2>Ejercicios y retos</h2>
+
+            <div class="exercise">
+              <h3>Ejercicio 1 — Series</h3>
+              <p>¿Qué número sigue en la secuencia: <em>3, 6, 12, 24, ...</em>?</p>
+              <button class="btn" onclick="toggleSolution('s1')">Mostrar/Ocultar solución</button>
+              <div id="s1" class="solution"><strong>Solución:</strong> cada término se multiplica por 2. Sigue: 48.</div>
+            </div>
+
+            <div class="exercise">
+              <h3>Ejercicio 2 — Lógica de enunciados</h3>
+              <p>Si todos los A son B y algunos B son C. ¿Podemos afirmar que algunos A son C?</p>
+              <button class="btn" onclick="toggleSolution('s2')">Mostrar/Ocultar solución</button>
+              <div id="s2" class="solution"><strong>Solución:</strong> No necesariamente. La información "algunos B son C" no implica que esos B que son C provengan de los A.</div>
+            </div>
+
+            <div class="exercise">
+              <h3>Reto semanal</h3>
+              <p>En una fila hay 5 lámparas numeradas del 1 al 5. Una lámpara cambia de estado (encendida/apagada) si su interruptor y el interruptor de cualquiera de sus vecinos se activan. Inicialmente solo está encendida la lámpara 3. ¿Cuál es el estado final si activas los interruptores 1, 2 y 4 una vez cada uno?</p>
+              <button class="btn" onclick="toggleSolution('s3')">Mostrar/Ocultar solución</button>
+              <div id="s3" class="solution"><strong>Pista:</strong> modela cada activación como una suma módulo 2.</div>
+            </div>
+          </section>
+
+          <section id="videos" class="card" style="margin-top:12px">
+            <h2>Videos explicativos</h2>
+            <div class="video-wrap">
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video explicativo" allowfullscreen></iframe>
+            </div>
+          </section>
+
+          <section class="card quiz" style="margin-top:12px">
+            <h2>Mini-quiz</h2>
+            <form id="quizForm" onsubmit="event.preventDefault(); gradeQuiz();">
+              <div class="q">
+                <label><strong>1.</strong> ¿Cuál es la regla de la serie 1, 4, 9, 16, ...?</label><br>
+                <label><input type="radio" name="q1" value="a"> Suma 3 cada vez</label><br>
+                <label><input type="radio" name="q1" value="b"> Números primos</label><br>
+                <label><input type="radio" name="q1" value="c"> Potencias: n²</label>
+              </div>
+
+              <div class="q">
+                <label><strong>2.</strong> Si "Si P entonces Q" es verdadero y P es falso, entonces:</label><br>
+                <label><input type="radio" name="q2" value="a"> Q es verdadero</label><br>
+                <label><input type="radio" name="q2" value="b"> La implicación puede ser verdadera; Q puede ser verdadero o falso</label><br>
+                <label><input type="radio" name="q2" value="c"> La implicación es falsa</label>
+              </div>
+
+              <button class="btn" type="submit">Corregir</button>
+            </form>
+            <div id="quizResult" class="result" style="display:none"></div>
+          </section>
+        </div>
+
+        <aside class="aside">
+          <div class="card">
+            <h2>Recursos rápidos</h2>
+            <ul>
+              <li>Guía: <em>Cómo plantear un problema</em> (PDF)</li>
+              <li>Banco de problemas: 50 retos para el curso</li>
+              <li>Enlaces: Khan Academy, GeoGebra (recomendados)</li>
+            </ul>
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <h2>Contacto</h2>
+            <p>Profesor responsable: <strong>Área de Matemática — San Marcelo</strong></p>
+            <p>Email: <a href="mailto:profesor@sanmarcelo.edu.pe" class="btn-outline" style="padding:6px 10px; border-radius:8px; display:inline-block; margin-top:6px">Enviar correo</a></p>
+          </div>
+        </aside>
+      </div>
+
+      <footer>
+        <p>Gimnasio Mental RM - San Marcelo • Desarrollado para fortalecer el razonamiento matemático</p>
+      </footer>
+    </main>
+
+    <div class="float-actions">
+      <a href="#ejercicios">Ejercicios</a>
+      <a href="#videos">Videos</a>
+    </div>
+  </div>
+
+  <script>
+    function toggleSolution(id){
+      const el=document.getElementById(id);
+      el.style.display = (el.style.display==='block')? 'none':'block';
+    }
+
+    function gradeQuiz(){
+      const answers = {q1:'c', q2:'b'};
+      const data = new FormData(document.getElementById('quizForm'));
+      let score = 0; for(const k in answers){if(data.get(k)===answers[k]) score++;}
+      const res=document.getElementById('quizResult');
+      res.style.display='block';
+      res.style.background='#fff8e6';
+      res.innerHTML=`<strong>Resultado:</strong> ${score}/2 correctas.`;
+    }
+  </script>
+</body>
+</html>
